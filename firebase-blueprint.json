@@ -1,0 +1,341 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Registered marketplace user profile with role separation and customer metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "mobile": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "SHOPKEEPER", "DELIVERY_PARTNER", "SUPER_ADMIN"] },
+        "verificationStatus": { "type": "string" },
+        "activeAddress": { "type": "string" },
+        "savedAddresses": { "type": "array" },
+        "wishlistProductIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customId", "fullName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "ShopOutlet": {
+      "title": "ShopOutlet",
+      "description": "Independent online storefront owned by an approved shopkeeper.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "shopkeeperCustomId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "slug": { "type": "string" },
+        "shopCategory": { "type": "string" },
+        "description": { "type": "string" },
+        "businessIntro": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "whatsappGroupLink": { "type": "string" },
+        "whatsappAutoNotify": { "type": "boolean" },
+        "openingHours": { "type": "string" },
+        "logoUri": { "type": "string" },
+        "coverImageUri": { "type": "string" },
+        "interiorPhotos": { "type": "array" },
+        "exteriorPhotos": { "type": "array" },
+        "themePreset": { "type": "string" },
+        "primaryColorHex": { "type": "string" },
+        "backgroundColorHex": { "type": "string" },
+        "textColorHex": { "type": "string" },
+        "layoutMode": { "type": "string" },
+        "featuredProductIds": { "type": "array" },
+        "promoBannerText": { "type": "string" },
+        "versionHistory": { "type": "array" },
+        "approvalStatus": { "type": "string" },
+        "otpVerified": { "type": "boolean" },
+        "shopOpen": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "shopkeeperCustomId", "shopName", "ownerName", "slug", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "ShopVerification": {
+      "title": "ShopVerification",
+      "description": "Private KYC documents and OTP verification status for a shopkeeper.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "shopId": { "type": "string" },
+        "docType": { "type": "string" },
+        "docReference": { "type": "string" },
+        "otpVerified": { "type": "boolean" },
+        "adminRemarks": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "shopId", "docType", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic marketplace category and subcategories.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "subcategories": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "iconKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Seller-owned product listing with automatic discount and stock status.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "shopName": { "type": "string" },
+        "sku": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "weight": { "type": "string" },
+        "mrp": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "stockCount": { "type": "integer" },
+        "availabilityStatus": { "type": "string" },
+        "mainImageKey": { "type": "string" },
+        "galleryImages": { "type": "array" },
+        "variants": { "type": "array" },
+        "featuredSection": { "type": "string" },
+        "active": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerUid", "shopName", "sku", "name", "category", "mrp", "sellingPrice", "stockCount", "availabilityStatus", "createdAt", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Seller-isolated customer order with automatic billing and lifecycle tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerCustomId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "instructions": { "type": "string" },
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "shopkeeperUid": { "type": "string" },
+        "shopkeeperName": { "type": "string" },
+        "shopWhatsapp": { "type": "string" },
+        "deliveryPartnerUid": { "type": "string" },
+        "deliveryPartnerName": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "couponDiscount": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "finalPayableAmount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "paymentStatus": { "type": "string" },
+        "paymentRef": { "type": "string" },
+        "orderStatus": { "type": "string" },
+        "estimatedDelivery": { "type": "string" },
+        "whatsappNotificationText": { "type": "string" },
+        "whatsappDispatched": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerId", "customerName", "shopId", "shopName", "shopkeeperUid", "items", "finalPayableAmount", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer review and rating for a product or outlet.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "shopId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "shopId", "customerId", "customerName", "rating", "comment", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "maxDiscount": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "discountPercent", "active", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Order, verification, or WhatsApp dispatch notification record.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "orderId": { "type": "string" },
+        "whatsappPreview": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "message", "type", "read", "createdAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Dynamic marketplace homepage and theme customization engine document.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "featuredBannerText": { "type": "string" },
+        "footerText": { "type": "string" },
+        "supportPhone": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "sections": { "type": "array" },
+        "versionLabel": { "type": "string" },
+        "published": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "tagline", "sections", "published", "createdAt", "updatedAt"]
+    },
+    "InfoPage": {
+      "title": "InfoPage",
+      "description": "Editable policy, FAQ, and support page managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "body", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Customer complaint or support ticket.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "orderId": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string" },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "DeliveryJob": {
+      "title": "DeliveryJob",
+      "description": "Delivery assignment and tracking job without exposing customer mobile PII to unassigned partners.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "shopkeeperUid": { "type": "string" },
+        "pickupArea": { "type": "string" },
+        "dropArea": { "type": "string" },
+        "deliveryCharge": { "type": "number" },
+        "estimatedTime": { "type": "string" },
+        "deliveryStatus": { "type": "string" },
+        "assignedPartnerUid": { "type": "string" },
+        "assignedPartnerName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "shopId", "shopName", "shopkeeperUid", "deliveryCharge", "deliveryStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts isolated to owner or Super Admin."
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/ShopOutlet" },
+      "description": "Independent shopkeeper outlets."
+    },
+    "/shop_verifications/{shopId}": {
+      "schema": { "$ref": "#/entities/ShopVerification" },
+      "description": "Private shopkeeper verification records."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Dynamic marketplace categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Marketplace product catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Seller-isolated customer orders."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer product and outlet reviews."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount coupons."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user notifications and WhatsApp dispatch logs."
+    },
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Admin homepage and website customization configurations."
+    },
+    "/info_pages/{pageId}": {
+      "schema": { "$ref": "#/entities/InfoPage" },
+      "description": "Admin-editable support and policy pages."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Customer support tickets and complaints."
+    },
+    "/delivery_jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/DeliveryJob" },
+      "description": "Delivery partner dispatch and tracking board."
+    }
+  }
+}

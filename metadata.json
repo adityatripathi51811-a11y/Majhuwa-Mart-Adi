@@ -1,0 +1,6 @@
+{
+  "name": "Majhuwa Mart",
+  "description": "Multi-vendor local marketplace with independent seller outlets, role-based dashboards, automatic billing, and order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
